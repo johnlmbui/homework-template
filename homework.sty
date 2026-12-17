@@ -2,17 +2,17 @@
 % Include your packages here
 % --------------------------------------------------------------------------------
 \RequirePackage{fancyhdr}
-\RequirePackage{extramarks} % For \firstxmark, \lastxmark
+\RequirePackage{extramarks} % \firstxmark, \lastxmark
 \RequirePackage{amsmath}
 \RequirePackage{amsthm}
 \RequirePackage{amsfonts}
-\RequirePackage{amssymb} % For changing default QED symbol to \blacksquare
+\RequirePackage{amssymb} % \blacksquare QED
 \RequirePackage{tikz}
 \RequirePackage[plain]{algorithm}
 \RequirePackage{algpseudocode}
-\RequirePackage{comment} % To use comment environments instead of spamming '%'
-\RequirePackage{parskip} % To think less about indenting and spacing
-\RequirePackage{wasysym} % For the \lightning contradiction symbol
+\RequirePackage{comment} % multi-line comments
+\RequirePackage{parskip} % paragraph formatting
+\RequirePackage{wasysym} % \lightning contradiction symbol
 \RequirePackage[dvipsnames]{xcolor} % dvipsnames: loads 68 named colors (CMYK)
 \RequirePackage{hyperref}
 \RequirePackage{enumitem}
@@ -31,7 +31,7 @@
 % --------------------------------------------------------------------------------
 % Document Settings
 % --------------------------------------------------------------------------------
-\RequirePackage[margin=1in]{geometry}
+\RequirePackage[margin=0.8in]{geometry}
 
 % If you want to use Josh Davis's document settings
 \begin{comment}
@@ -58,7 +58,7 @@
 \end{comment}
 
 % --------------------------------------------------------------------------------
-% Create Problem Sections
+% Problem Sections
 % --------------------------------------------------------------------------------
 \newcommand{\enterProblemHeader}[1]{
 	\nobreak\extramarks{}{Problem \arabic{#1} continued on next page\ldots}\nobreak{}
@@ -73,12 +73,12 @@
 
 \setcounter{secnumdepth}{0}
 \newcounter{partCounter}
-\newcounter{homeworkProblemCounter}
-\setcounter{homeworkProblemCounter}{1}
-\nobreak\extramarks{Problem \arabic{homeworkProblemCounter}}{}\nobreak{}
+\newcounter{problemCounter}
+\setcounter{problemCounter}{1}
+\nobreak\extramarks{Problem \arabic{problemCounter}}{}\nobreak{}
 
 % --------------------------------------------------------------------------------
-% Homework Problem Environment
+% Problem Environment
 % --------------------------------------------------------------------------------
 % This environment takes an optional argument. When given, it will adjust the
 % problem counter. This is useful for when the problems given for your
@@ -86,13 +86,13 @@
 % example.
 \newenvironment{problem}[1][-1]{
 	\ifnum#1>0
-	\setcounter{homeworkProblemCounter}{#1}
+	\setcounter{problemCounter}{#1}
 	\fi
-	\subsection{Problem \arabic{homeworkProblemCounter}}
+	\subsection{Problem \arabic{problemCounter}}
 	\setcounter{partCounter}{1}
-	\enterProblemHeader{homeworkProblemCounter}
+	\enterProblemHeader{problemCounter}
 }{
-	\exitProblemHeader{homeworkProblemCounter}
+	\exitProblemHeader{problemCounter}
 }
 
 % Subproblems
@@ -112,8 +112,8 @@
 
 \theoremstyle{definition}
 \newtheorem{defn}{Definition}[subsection]
-\newtheorem{exmp}{Example}[section]
-\newtheorem{exercise}{Exercise}
+\newtheorem{ex}{Example}[section]
+\newtheorem{exr}{Exercise}
 
 \theoremstyle{remark}
 \newtheorem*{rem}{Remark}
